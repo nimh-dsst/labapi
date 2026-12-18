@@ -77,6 +77,6 @@ Create a `.env` file in the project root with your LabArchives credentials.
 With the `dotenv` extra installed, `labapi` loads this file automatically:
 
 ```env
-ACCESS_KEYID=your_access_key_id
-ACCESS_PWD=your_password
+LABAPI_ACCESS_KEYID=your_access_key_id
+LABAPI_ACCESS_PWD=your_password
 ```

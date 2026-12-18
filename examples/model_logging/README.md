@@ -38,7 +38,7 @@ with Client() as client:
 Requires a `.env` file in the project root with your LabArchives credentials:
 
 ```env
-API_URL=https://api.labarchives.com
-ACCESS_KEYID=your_access_key_id
-ACCESS_PWD=your_password
+LABAPI_API_URL=https://api.labarchives.com
+LABAPI_ACCESS_KEYID=your_access_key_id
+LABAPI_ACCESS_PWD=your_password
 ```

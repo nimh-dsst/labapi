@@ -33,9 +33,9 @@ Create a ``.env`` file in your project folder:
 
 .. code-block:: toml
 
-   API_URL="https://api.labarchives.com"
-   ACCESS_KEYID="your_access_key"
-   ACCESS_PWD="your_access_password"
+   LABAPI_API_URL="https://api.labarchives.com"
+   LABAPI_ACCESS_KEYID="your_access_key"
+   LABAPI_ACCESS_PWD="your_access_password"
 
 Run a Minimal Script
 --------------------

@@ -10,6 +10,20 @@ details that affect development workflows.
 
 ## [Unreleased]
 
+### Added
+
+- `labapi` reads its configuration from `LABAPI_`-prefixed environment
+  variables: `LABAPI_API_URL`, `LABAPI_ACCESS_KEYID`, `LABAPI_ACCESS_PWD` and
+  `LABAPI_AUTH_BROWSER`. When both a `LABAPI_` name and its old name are set,
+  the `LABAPI_` name wins.
+
+### Deprecated
+
+- The `API_URL`, `ACCESS_KEYID`, `ACCESS_PWD` and `LA_AUTH_BROWSER`
+  environment variables. They are still read when the matching `LABAPI_` name
+  is unset, and now emit a `DeprecationWarning`. Use the `LABAPI_` names
+  instead.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added

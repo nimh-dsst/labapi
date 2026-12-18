@@ -29,7 +29,9 @@ Create a Client
 ---------------
 
 :class:`~labapi.client.Client` takes the API URL, Access Key ID, and Access
-Password from a ``.env`` file, environment variables, or constructor arguments:
+Password from a ``.env`` file, environment variables, or constructor arguments.
+The unprefixed variable names (``API_URL``, ``ACCESS_KEYID``, ``ACCESS_PWD``)
+still work but are deprecated and emit a :class:`DeprecationWarning`.
 
 .. tab-set::
 
@@ -40,9 +42,9 @@ Password from a ``.env`` file, environment variables, or constructor arguments:
 
       .. code-block:: toml
 
-         API_URL="https://api.labarchives.com"
-         ACCESS_KEYID="your_access_key"
-         ACCESS_PWD="your_access_password"
+         LABAPI_API_URL="https://api.labarchives.com"
+         LABAPI_ACCESS_KEYID="your_access_key"
+         LABAPI_ACCESS_PWD="your_access_password"
 
       Then initialize the client directly:
 
@@ -66,25 +68,25 @@ Password from a ``.env`` file, environment variables, or constructor arguments:
 
             .. code-block:: bash
 
-               export API_URL="https://api.labarchives.com"
-               export ACCESS_KEYID="your_access_key"
-               export ACCESS_PWD="your_access_password"
+               export LABAPI_API_URL="https://api.labarchives.com"
+               export LABAPI_ACCESS_KEYID="your_access_key"
+               export LABAPI_ACCESS_PWD="your_access_password"
 
          .. tab-item:: PowerShell
 
             .. code-block:: powershell
 
-               $env:API_URL="https://api.labarchives.com"
-               $env:ACCESS_KEYID="your_access_key"
-               $env:ACCESS_PWD="your_access_password"
+               $env:LABAPI_API_URL="https://api.labarchives.com"
+               $env:LABAPI_ACCESS_KEYID="your_access_key"
+               $env:LABAPI_ACCESS_PWD="your_access_password"
 
          .. tab-item:: Command Prompt
 
             .. code-block:: bat
 
-               set API_URL=https://api.labarchives.com
-               set ACCESS_KEYID=your_access_key
-               set ACCESS_PWD=your_access_password
+               set LABAPI_API_URL=https://api.labarchives.com
+               set LABAPI_ACCESS_KEYID=your_access_key
+               set LABAPI_ACCESS_PWD=your_access_password
 
       In Python:
 

@@ -19,9 +19,9 @@ Create a ``.env`` file in the repository root:
 
 .. code-block:: toml
 
-   API_URL="https://api.labarchives.com"
-   ACCESS_KEYID="your_access_key_id"
-   ACCESS_PWD="your_password"
+   LABAPI_API_URL="https://api.labarchives.com"
+   LABAPI_ACCESS_KEYID="your_access_key_id"
+   LABAPI_ACCESS_PWD="your_password"
 
 You can also provide the same values through shell environment variables. See
 :ref:`first_calls` for both options.

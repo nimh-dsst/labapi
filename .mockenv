@@ -1,7 +1,7 @@
 # LabArchives API Client credentials
-API_URL=https://api.labarchives.com
-ACCESS_KEYID=your_access_key_id_here
-ACCESS_PWD=your_access_password_here
+LABAPI_API_URL=https://api.labarchives.com
+LABAPI_ACCESS_KEYID=your_access_key_id_here
+LABAPI_ACCESS_PWD=your_access_password_here
 
 # Integration test settings
 AUTH_EMAIL=your_email@example.com

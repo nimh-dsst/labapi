@@ -45,9 +45,9 @@ environment or a ``.env`` file:
 
 .. code-block:: text
 
-   ACCESS_KEYID=your_akid
-   ACCESS_PWD=your_password
-   API_URL=https://api.labarchives.com
+   LABAPI_ACCESS_KEYID=your_akid
+   LABAPI_ACCESS_PWD=your_password
+   LABAPI_API_URL=https://api.labarchives.com
 
    AUTH_EMAIL=your@email.com
    AUTH_KEY=your_auth_key
@@ -62,8 +62,8 @@ Run them explicitly with:
    uv run pytest --integration tests/test_integration.py
 
 .. note::
-   :class:`~labapi.client.Client` only auto-loads ``API_URL``,
-   ``ACCESS_KEYID``, and ``ACCESS_PWD``. ``AUTH_EMAIL`` and ``AUTH_KEY`` are
+   :class:`~labapi.client.Client` only auto-loads ``LABAPI_API_URL``,
+   ``LABAPI_ACCESS_KEYID``, and ``LABAPI_ACCESS_PWD``. ``AUTH_EMAIL`` and ``AUTH_KEY`` are
    conventions used by this repository's integration-test fixtures.
 
 Code Style

@@ -44,9 +44,9 @@ environment:
 
 ```bash
 # Required
-ACCESS_KEYID=your_akid
-ACCESS_PWD=your_password
-API_URL=https://api.labarchives.com
+LABAPI_ACCESS_KEYID=your_akid
+LABAPI_ACCESS_PWD=your_password
+LABAPI_API_URL=https://api.labarchives.com
 
 # Required for non-interactive login used by tests/test_integration.py
 AUTH_EMAIL=your@email.com
@@ -60,7 +60,7 @@ AUTH_KEY=your_auth_key
 uv run pytest --integration tests/test_integration.py
 ```
 
-`Client()` only auto-loads `API_URL`, `ACCESS_KEYID`, and `ACCESS_PWD`;
+`Client()` only auto-loads `LABAPI_API_URL`, `LABAPI_ACCESS_KEYID`, and `LABAPI_ACCESS_PWD`;
 `AUTH_EMAIL` and `AUTH_KEY` are test-fixture conventions used by the integration
 suite.
 

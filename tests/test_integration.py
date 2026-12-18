@@ -27,11 +27,14 @@ except ImportError:
 def la_client() -> Iterator[LA.Client]:
     """Initialize a LabArchives API client from environment variables."""
     if (
-        not os.getenv("ACCESS_KEYID")
-        or not os.getenv("ACCESS_PWD")
-        or not os.getenv("API_URL")
+        not os.getenv("LABAPI_ACCESS_KEYID")
+        or not os.getenv("LABAPI_ACCESS_PWD")
+        or not os.getenv("LABAPI_API_URL")
     ):
-        pytest.fail("--integration requires ACCESS_KEYID, ACCESS_PWD, and API_URL.")
+        pytest.fail(
+            "--integration requires LABAPI_ACCESS_KEYID, LABAPI_ACCESS_PWD, "
+            "and LABAPI_API_URL."
+        )
     with LA.Client() as client:
         yield client
 
