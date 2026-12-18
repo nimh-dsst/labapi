@@ -41,9 +41,9 @@ jobs:
 
     - name: Run tests with pytest
       env:
-        API_URL: ${{ secrets.API_URL }}
-        ACCESS_KEYID: ${{ secrets.AKID }}
-        ACCESS_PWD: ${{ secrets.AKPASS }}
+        LABAPI_API_URL: ${{ secrets.API_URL }}
+        LABAPI_ACCESS_KEYID: ${{ secrets.AKID }}
+        LABAPI_ACCESS_PWD: ${{ secrets.AKPASS }}
         AUTH_KEY: ${{ github.event.inputs.la_key }}
         AUTH_EMAIL: ${{ github.event.inputs.la_email }}
         NOTEBOOK: ${{ secrets.NOTEBOOK }}
