@@ -53,7 +53,7 @@ pip install "labapi[dotenv]"
 
 Extras:
 
-- `dotenv` loads `API_URL`, `ACCESS_KEYID`, and `ACCESS_PWD` from a local `.env` file.
+- `dotenv` loads `LABAPI_API_URL`, `LABAPI_ACCESS_KEYID`, and `LABAPI_ACCESS_PWD` from a local `.env` file.
 - `builtin-auth` enables `default_authenticate()` to open the LabArchives login flow in a local browser.
 - `export` lets `Notebook.export()` read native LabArchives backup archives.
 - `truststore` lets `Client(ssl_host_bundle=True)` verify TLS certificates against the operating system's trust store.
@@ -65,24 +65,26 @@ LabArchives issues API keys on request. Ask your institution's LabArchives site 
 Add your LabArchives API credentials to a `.env` file:
 
 ```env
-API_URL=https://api.labarchives.com
-ACCESS_KEYID=your_access_key_id
-ACCESS_PWD=your_access_password
+LABAPI_API_URL=https://api.labarchives.com
+LABAPI_ACCESS_KEYID=your_access_key_id
+LABAPI_ACCESS_PWD=your_access_password
 ```
 
 Or set them directly in your shell:
 
 ```bash
-export API_URL=https://api.labarchives.com
-export ACCESS_KEYID=your_access_key_id
-export ACCESS_PWD=your_access_password
+export LABAPI_API_URL=https://api.labarchives.com
+export LABAPI_ACCESS_KEYID=your_access_key_id
+export LABAPI_ACCESS_PWD=your_access_password
 ```
 
 ```powershell
-$env:API_URL="https://api.labarchives.com"
-$env:ACCESS_KEYID="your_access_key_id"
-$env:ACCESS_PWD="your_access_password"
+$env:LABAPI_API_URL="https://api.labarchives.com"
+$env:LABAPI_ACCESS_KEYID="your_access_key_id"
+$env:LABAPI_ACCESS_PWD="your_access_password"
 ```
+
+The unprefixed names (`API_URL`, `ACCESS_KEYID`, `ACCESS_PWD`) and `LA_AUTH_BROWSER` still work but are deprecated and emit a `DeprecationWarning`.
 
 ## Quick Start
 

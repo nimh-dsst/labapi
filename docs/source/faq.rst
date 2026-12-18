@@ -7,15 +7,16 @@ How Do I Choose Which Browser ``default_authenticate()`` Opens?
 ---------------------------------------------------------------
 
 :meth:`~labapi.client.Client.default_authenticate` tries to open a supported
-local browser. Set the ``LA_AUTH_BROWSER`` environment variable to choose which
-one.
+local browser. Set the ``LABAPI_AUTH_BROWSER`` environment variable to choose which
+one. The older ``LA_AUTH_BROWSER`` name still works but is deprecated and emits
+a :class:`DeprecationWarning`.
 
 .. code-block:: bash
 
-   export LA_AUTH_BROWSER=chrome
-   export LA_AUTH_BROWSER=firefox
-   export LA_AUTH_BROWSER=edge
-   export LA_AUTH_BROWSER=terminal
+   export LABAPI_AUTH_BROWSER=chrome
+   export LABAPI_AUTH_BROWSER=firefox
+   export LABAPI_AUTH_BROWSER=edge
+   export LABAPI_AUTH_BROWSER=terminal
 
 Supported values are ``chrome``, ``firefox``, ``edge`` (or ``msedge``), and
 ``terminal``;
@@ -29,7 +30,7 @@ Example:
 
    from labapi import Client
 
-   os.environ["LA_AUTH_BROWSER"] = "firefox"
+   os.environ["LABAPI_AUTH_BROWSER"] = "firefox"
 
    with Client() as client:
        user = client.default_authenticate()
@@ -106,8 +107,8 @@ Then either append your CA certificate to that bundle or point
 What Should I Check When Authentication Fails?
 ----------------------------------------------
 
-1. Verify that ``ACCESS_KEYID`` and ``ACCESS_PWD`` are set correctly.
-2. If the browser does not open, set ``LA_AUTH_BROWSER=terminal`` for manual
+1. Verify that ``LABAPI_ACCESS_KEYID`` and ``LABAPI_ACCESS_PWD`` are set correctly.
+2. If the browser does not open, set ``LABAPI_AUTH_BROWSER=terminal`` for manual
    authentication, or install the ``builtin-auth`` extra for browser
    launching.
 3. A certificate failure raises :class:`~labapi.exceptions.TransportError`

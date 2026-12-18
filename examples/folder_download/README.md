@@ -88,6 +88,6 @@ Requires a `.env` file in the project root with your LabArchives credentials.
 The `.env` file is only auto-loaded when the `dotenv` extra is installed:
 
 ```env
-ACCESS_KEYID=your_access_key_id
-ACCESS_PWD=your_password
+LABAPI_ACCESS_KEYID=your_access_key_id
+LABAPI_ACCESS_PWD=your_password
 ```

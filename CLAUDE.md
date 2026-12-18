@@ -62,13 +62,13 @@ notebooks = user.notebooks
 The `Client` class auto-loads from a `.env` file via `python-dotenv` when credentials aren't passed directly. Create a `.env` file (gitignored) with:
 
 ```bash
-API_URL=https://api.labarchives.com  # optional, this is the default
-ACCESS_KEYID=your_akid               # required
-ACCESS_PWD=your_password             # required
+LABAPI_API_URL=https://api.labarchives.com  # optional, this is the default
+LABAPI_ACCESS_KEYID=your_akid               # required
+LABAPI_ACCESS_PWD=your_password             # required
 ```
 
 **Other environment variables:**
 - `AUTH_EMAIL`, `AUTH_KEY` - Required for non-interactive integration test login
-- `LA_AUTH_BROWSER` - Browser for OAuth flows (chrome, firefox, edge)
+- `LABAPI_AUTH_BROWSER` - Browser for OAuth flows (chrome, firefox, edge)
 - `AUTH_INTERACTIVE` - Enable interactive authentication mode
 - `NOTEBOOK` - Target notebook name for testing

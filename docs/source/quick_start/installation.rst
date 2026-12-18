@@ -73,8 +73,8 @@ Optional Extras
 
 ``labapi`` has four optional extras:
 
-- ``dotenv`` lets :class:`~labapi.client.Client` read ``API_URL``,
-  ``ACCESS_KEYID``, and ``ACCESS_PWD`` from a local ``.env`` file.
+- ``dotenv`` lets :class:`~labapi.client.Client` read ``LABAPI_API_URL``,
+  ``LABAPI_ACCESS_KEYID``, and ``LABAPI_ACCESS_PWD`` from a local ``.env`` file.
 - ``builtin-auth`` lets
   :meth:`~labapi.client.Client.default_authenticate` auto-detect and open a
   local browser. Without it, you can still use terminal/manual auth or your own
@@ -93,9 +93,9 @@ If you installed ``dotenv``, create a local ``.env`` file:
 
 .. code-block:: toml
 
-   API_URL="https://api.labarchives.com"
-   ACCESS_KEYID="your_access_key"
-   ACCESS_PWD="your_access_password"
+   LABAPI_API_URL="https://api.labarchives.com"
+   LABAPI_ACCESS_KEYID="your_access_key"
+   LABAPI_ACCESS_PWD="your_access_password"
 
 Without ``dotenv``, set the same variables in your shell:
 
@@ -105,25 +105,29 @@ Without ``dotenv``, set the same variables in your shell:
 
       .. code-block:: bash
 
-         export API_URL="https://api.labarchives.com"
-         export ACCESS_KEYID="your_access_key"
-         export ACCESS_PWD="your_access_password"
+         export LABAPI_API_URL="https://api.labarchives.com"
+         export LABAPI_ACCESS_KEYID="your_access_key"
+         export LABAPI_ACCESS_PWD="your_access_password"
 
    .. tab-item:: PowerShell
 
       .. code-block:: powershell
 
-         $env:API_URL="https://api.labarchives.com"
-         $env:ACCESS_KEYID="your_access_key"
-         $env:ACCESS_PWD="your_access_password"
+         $env:LABAPI_API_URL="https://api.labarchives.com"
+         $env:LABAPI_ACCESS_KEYID="your_access_key"
+         $env:LABAPI_ACCESS_PWD="your_access_password"
 
    .. tab-item:: Command Prompt
 
       .. code-block:: bat
 
-         set API_URL=https://api.labarchives.com
-         set ACCESS_KEYID=your_access_key
-         set ACCESS_PWD=your_access_password
+         set LABAPI_API_URL=https://api.labarchives.com
+         set LABAPI_ACCESS_KEYID=your_access_key
+         set LABAPI_ACCESS_PWD=your_access_password
+
+The unprefixed names (``API_URL``, ``ACCESS_KEYID``, ``ACCESS_PWD``) and
+``LA_AUTH_BROWSER`` still work but are deprecated and emit a
+:class:`DeprecationWarning`.
 
 Related Pages
 -------------

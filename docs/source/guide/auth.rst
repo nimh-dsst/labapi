@@ -138,9 +138,9 @@ For scheduled jobs, pass a short-lived ``auth_code`` to :meth:`~labapi.client.Cl
 
 .. code-block:: bash
 
-    export API_URL="https://api.labarchives.com"
-    export ACCESS_KEYID="your_access_key"
-    export ACCESS_PWD="your_access_password"
+    export LABAPI_API_URL="https://api.labarchives.com"
+    export LABAPI_ACCESS_KEYID="your_access_key"
+    export LABAPI_ACCESS_PWD="your_access_password"
     export AUTH_EMAIL="service.user@example.org"
     export AUTH_KEY="short_lived_auth_code"
 
@@ -161,8 +161,10 @@ For scheduled jobs, pass a short-lived ``auth_code`` to :meth:`~labapi.client.Cl
 .. note::
 
    ``AUTH_EMAIL`` and ``AUTH_KEY`` are names chosen for this example.
-   :class:`~labapi.client.Client` does not load them, as it does ``API_URL``,
-   ``ACCESS_KEYID``, and ``ACCESS_PWD``.
+   :class:`~labapi.client.Client` does not load them, as it does ``LABAPI_API_URL``,
+   ``LABAPI_ACCESS_KEYID``, and ``LABAPI_ACCESS_PWD``. The unprefixed names
+   ``API_URL``, ``ACCESS_KEYID``, and ``ACCESS_PWD`` still work but are
+   deprecated and emit a :class:`DeprecationWarning`.
 
 The job needs a way to obtain a new External App auth code before the current one expires.
 

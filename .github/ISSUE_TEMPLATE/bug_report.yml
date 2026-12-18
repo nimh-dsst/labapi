@@ -58,7 +58,7 @@ body:
       placeholder: |
         Windows 11
         PowerShell 7
-        API_URL=https://api.labarchives.com
+        LABAPI_API_URL=https://api.labarchives.com
         Running behind a VPN
     validations:
       required: true
