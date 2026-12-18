@@ -1608,19 +1608,39 @@ class TestClientUnit:
 
     def test_client_initialization_rejects_malformed_base_url(self):
         """Test Client initialization rejects malformed base URLs."""
-        with pytest.raises(AuthenticationError, match="API_URL/base_url"):
+        with pytest.raises(AuthenticationError, match="LABAPI_API_URL/base_url"):
             Client("not-a-url", "test_akid", "test_password")
 
     def test_client_initialization_from_env_vars(self, monkeypatch):
         """Test Client initialization reads from environment variables."""
-        monkeypatch.setenv("ACCESS_KEYID", "test_akid")
-        monkeypatch.setenv("ACCESS_PWD", "test_password")
+        monkeypatch.setenv("LABAPI_ACCESS_KEYID", "test_akid")
+        monkeypatch.setenv("LABAPI_ACCESS_PWD", "test_password")
+        monkeypatch.delenv("LABAPI_API_URL", raising=False)
         monkeypatch.delenv("API_URL", raising=False)
 
         client = Client()
 
         assert client._akid == "test_akid"
         assert client._base_url == "https://api.labarchives.com"
+
+    def test_client_initialization_falls_back_to_deprecated_env_var(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Test Client initialization reads a deprecated name and warns."""
+        monkeypatch.delenv("LABAPI_ACCESS_KEYID", raising=False)
+        monkeypatch.setenv("ACCESS_KEYID", "old_akid")
+        monkeypatch.setenv("LABAPI_ACCESS_PWD", "test_password")
+        monkeypatch.delenv("LABAPI_API_URL", raising=False)
+        monkeypatch.delenv("API_URL", raising=False)
+
+        with pytest.warns(
+            DeprecationWarning,
+            match="The ACCESS_KEYID environment variable is deprecated; "
+            "use LABAPI_ACCESS_KEYID instead",
+        ):
+            client = Client()
+
+        assert client._akid == "old_akid"
 
     def test_client_initialization_loads_dotenv_when_values_are_missing(
         self, monkeypatch
@@ -1629,10 +1649,13 @@ class TestClientUnit:
         mock_dotenv = MagicMock()
 
         def populate_env():
-            monkeypatch.setenv("ACCESS_KEYID", "dotenv_akid")
-            monkeypatch.setenv("ACCESS_PWD", "dotenv_password")
+            monkeypatch.setenv("LABAPI_ACCESS_KEYID", "dotenv_akid")
+            monkeypatch.setenv("LABAPI_ACCESS_PWD", "dotenv_password")
 
         mock_dotenv.load_dotenv.side_effect = populate_env
+        monkeypatch.delenv("LABAPI_API_URL", raising=False)
+        monkeypatch.delenv("LABAPI_ACCESS_KEYID", raising=False)
+        monkeypatch.delenv("LABAPI_ACCESS_PWD", raising=False)
         monkeypatch.delenv("API_URL", raising=False)
         monkeypatch.delenv("ACCESS_KEYID", raising=False)
         monkeypatch.delenv("ACCESS_PWD", raising=False)
@@ -1646,7 +1669,7 @@ class TestClientUnit:
         mock_dotenv.load_dotenv.assert_called_once_with()
 
     @pytest.mark.skipif(
-        not getenv("ACCESS_KEYID"), reason="Environment variables not set"
+        not getenv("LABAPI_ACCESS_KEYID"), reason="Environment variables not set"
     )
     def test_client_initialization_from_dotenv(self):
         """Test Client initialization falls back to .env file."""

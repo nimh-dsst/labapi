@@ -436,16 +436,21 @@ class Client:
         If any parameter is None, the client will attempt to load values from
         a ``.env`` file using ``python-dotenv``. The environment variables used are:
 
-        - ``API_URL``: The base URL (defaults to ``https://api.labarchives.com``).
-        - ``ACCESS_KEYID``: The Access Key ID.
-        - ``ACCESS_PWD``: The Access Key Password.
+        - ``LABAPI_API_URL``: The base URL (defaults to ``https://api.labarchives.com``).
+        - ``LABAPI_ACCESS_KEYID``: The Access Key ID.
+        - ``LABAPI_ACCESS_PWD``: The Access Key Password.
+
+        .. deprecated:: 1.4.0
+           The unprefixed names ``API_URL``, ``ACCESS_KEYID`` and
+           ``ACCESS_PWD`` are still read when the ``LABAPI_`` name is unset,
+           and emit a :class:`DeprecationWarning`.
 
         :param base_url: The base URL of the LabArchives API (e.g., "https://api.labarchives.com").
-                         If None, loaded from the ``API_URL`` environment variable.
+                         If None, loaded from the ``LABAPI_API_URL`` environment variable.
         :param akid: The Access Key ID for API authentication.
-                     If None, loaded from the ``ACCESS_KEYID`` environment variable.
+                     If None, loaded from the ``LABAPI_ACCESS_KEYID`` environment variable.
         :param akpass: The Access Key Password for HMAC-SHA512 signing.
-                       If None, loaded from the ``ACCESS_PWD`` environment variable.
+                       If None, loaded from the ``LABAPI_ACCESS_PWD`` environment variable.
         :param web_url: The base URL of the LabArchives Web UI. If None, inferred
                         from a supported API host when needed.
         :param strict_cert: Whether to use strict X.509 certificate verification.
@@ -475,15 +480,15 @@ class Client:
         super().__init__()
 
         if base_url is None:
-            base_url = getenv("API_URL", "https://api.labarchives.com")
+            base_url = getenv("LABAPI_API_URL", "https://api.labarchives.com")
         if akid is None:
-            akid = getenv("ACCESS_KEYID")
+            akid = getenv("LABAPI_ACCESS_KEYID")
         if akpass is None:
-            akpass = getenv("ACCESS_PWD")
+            akpass = getenv("LABAPI_ACCESS_PWD")
 
         if not akid or not akpass:
             raise AuthenticationError(
-                "ACCESS_KEYID or ACCESS_PWD environment variables not set, and parameters were not provided."
+                "LABAPI_ACCESS_KEYID or LABAPI_ACCESS_PWD environment variables not set, and parameters were not provided."
             )
 
         parsed_base_url = urlsplit(base_url)
@@ -493,7 +498,7 @@ class Client:
             or not parsed_base_url.netloc
         ):
             raise AuthenticationError(
-                "Invalid API_URL/base_url: expected a full HTTP(S) URL such as "
+                "Invalid LABAPI_API_URL/base_url: expected a full HTTP(S) URL such as "
                 "'https://api.labarchives.com'."
             )
 
@@ -932,7 +937,7 @@ class Client:
                     raise ImportError(
                         "The builtin-auth dependencies are required for automatic browser-based authentication. "
                         "Install with: pip install labapi[builtin-auth]\n"
-                        "Alternatively, use manual authentication with LA_AUTH_BROWSER=terminal."
+                        "Alternatively, use manual authentication with LABAPI_AUTH_BROWSER=terminal."
                     ) from e
 
                 if driver is not None:

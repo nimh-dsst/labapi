@@ -39,7 +39,7 @@ def _parse_detectable(string: str | None) -> _DetectableBrowser | Literal[False]
 
 
 def _get_env_browser() -> _ChoosableBrowser | None:
-    browser = getenv("LA_AUTH_BROWSER", "").strip().lower()
+    browser = getenv("LABAPI_AUTH_BROWSER", "").strip().lower()
 
     if browser == "":
         return None
@@ -47,7 +47,7 @@ def _get_env_browser() -> _ChoosableBrowser | None:
         return browser
 
     warnings.warn(
-        f"Unrecognized LA_AUTH_BROWSER value {browser!r}; "
+        f"Unrecognized LABAPI_AUTH_BROWSER value {browser!r}; "
         "supported values are chrome, firefox, edge, msedge, or terminal. "
         "Falling back to automatic browser detection.",
         stacklevel=2,
@@ -68,7 +68,7 @@ def _find_chosen_browser(browser: _ChoosableBrowser | None) -> _ChoosableBrowser
         warnings.warn(
             "Non-terminal browsers require the optional 'builtin-auth' "
             "dependencies. Install them with: pip install 'labapi[builtin-auth]' "
-            "or set LA_AUTH_BROWSER=terminal for manual authentication.",
+            "or set LABAPI_AUTH_BROWSER=terminal for manual authentication.",
             stacklevel=2,
         )
         return "terminal"
@@ -98,7 +98,7 @@ def _find_chosen_browser(browser: _ChoosableBrowser | None) -> _ChoosableBrowser
             return browser
 
     warnings.warn(
-        f"Configured LA_AUTH_BROWSER value {browser!r} is not installed. "
+        f"Configured LABAPI_AUTH_BROWSER value {browser!r} is not installed. "
         "Falling back to automatic browser detection.",
         stacklevel=2,
     )
@@ -112,7 +112,7 @@ def _autodetect_browser() -> _DetectableBrowser | None:
         warnings.warn(
             "Automatic browser detection requires the optional 'builtin-auth' "
             "dependencies. Install them with: pip install 'labapi[builtin-auth]' "
-            "or set LA_AUTH_BROWSER=terminal for manual authentication.",
+            "or set LABAPI_AUTH_BROWSER=terminal for manual authentication.",
             stacklevel=2,
         )
         return None
